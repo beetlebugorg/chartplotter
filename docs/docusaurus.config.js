@@ -25,6 +25,25 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      './kit/plugin.js',
+      {
+        glyph: 'cp',
+        name: 'chartplotter',
+        links: [
+          {href: '/', label: 'Docs', keep: true},
+          {href: 'https://beetlebugorg.github.io/chartplotter/demo/', label: 'Live demo'},
+          {href: 'https://github.com/beetlebugorg/chartplotter', label: 'GitHub'},
+        ],
+        sibs: [
+          {href: 'https://beetlebug.org/lookout-marine/', label: 'lookout marine'},
+          {href: 'https://beetlebug.org/tile57/', label: 'tile57'},
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
