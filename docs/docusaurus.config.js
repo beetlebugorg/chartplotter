@@ -29,6 +29,7 @@ const config = {
     [
       './kit/plugin.js',
       {
+        menu: {url: 'https://beetlebug.org/chartplotter/', glyph: 'cp', name: 'chartplotter', note: 'Offline chart tiles in Go'},
         glyph: 'cp',
         name: 'chartplotter',
         links: [
