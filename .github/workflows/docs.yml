@@ -111,6 +111,8 @@ jobs:
         working-directory: chartplotter/docs
         run: npm run build
 
+      - name: Add the 404 page of the lamplighter
+        run: cp "$GITHUB_WORKSPACE/chartplotter/.github/pages-404.html" "$GITHUB_WORKSPACE/chartplotter/docs/build/404.html"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: chartplotter/docs/build
