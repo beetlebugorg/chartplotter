@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "site.fm"
       - ".github/workflows/docs.yml"
       # The live demo is built from the app + bake pipeline and deployed under the
       # docs site, so redeploy when any of those change too.
@@ -93,29 +94,36 @@ jobs:
       # (published at /chartplotter/chart1/). The symbol-compliance docs page embeds
       # it live, reusing the demo bundle's frontend assets; the source cells come
       # from the IHO PresLib draft (fetched once).
+      # The host of the PresLib cells can be down. The page of Chart 1 then
+      # shows the picture of the overview in place of the live sheet.
       - name: Build live Chart 1 tiles (docs/static/chart1)
+        continue-on-error: true
         run: |
+          mkdir -p chartplotter/docs/static/chart1
           make -C chartplotter demo-chart1 \
             PRESLIB_CACHE="$RUNNER_TEMP/preslib-cells" \
             DEMO_CHART1_OUT="docs/static/chart1"
 
-      - uses: actions/setup-node@v7
+      # The model of the search by meaning: the build reuses the last one
+      # when the text changes little.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          node-version: "20"
-          cache: npm
-          cache-dependency-path: chartplotter/docs/package-lock.json
-      - name: Install
-        working-directory: chartplotter/docs
-        run: npm ci
-      - name: Build
-        working-directory: chartplotter/docs
-        run: npm run build
+          path: chartplotter/.fm-cache
+          key: fm-cache-${{ github.run_id }}
+          restore-keys: fm-cache-
+      # The site of site.fm, built by Flight Manual into chartplotter/_site/.
+      - uses: beetlebugorg/flight-manual@521dedf354aa6a7d41977e7c3745f638d44a30d4 # v1.0.0-alpha.2
+        with:
+          site: chartplotter
+          out: chartplotter/_site
+          args: -strict
+          check: true
 
       - name: Add the 404 page of the lamplighter
-        run: cp "$GITHUB_WORKSPACE/chartplotter/.github/pages-404.html" "$GITHUB_WORKSPACE/chartplotter/docs/build/404.html"
+        run: cp "$GITHUB_WORKSPACE/chartplotter/.github/pages-404.html" "$GITHUB_WORKSPACE/chartplotter/_site/404.html"
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: chartplotter/docs/build
+          path: chartplotter/_site
 
   deploy:
     needs: build

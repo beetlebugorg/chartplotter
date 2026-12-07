@@ -1,0 +1,53 @@
+# The docs site of chartplotter, built by Flight Manual:
+#
+#   flight-manual build -strict _site
+#
+# The page paths keep the URLs of the old Docusaurus site. The plugin
+# docs/fm/docusaurus.tcl reads the forms of Docusaurus in the pages (the
+# front matter and the admonitions), and docs/fm/chartplotter.tcl puts the
+# live charts in the home page and the page of Chart 1. The docs workflow
+# builds the demo bundle into docs/static/demo/ and the tiles of Chart 1
+# into docs/static/chart1/.
+format  1
+title   chartplotter
+url     https://beetlebug.org/chartplotter/
+description {chartplotter is a marine chart plotter: a Go application that turns official NOAA charts into offline map tiles, with the tile57 engine in Zig.}
+repo    https://github.com/beetlebugorg/chartplotter
+style   docs/fm/style
+panel   1
+plugins {docs/fm/docusaurus.tcl docs/fm/chartplotter.tcl}
+allow   file
+icons   {docs/fm/favicon.svg}
+assets {
+    docs/static/img     img
+    docs/static/kit     kit
+    docs/static/demo    demo
+    docs/static/chart1  chart1
+}
+pages {
+    docs/docs/intro.md            ""                  Introduction
+    group {Using chartplotter}
+    docs/docs/installation.md      installation/       Installation
+    docs/docs/getting-started.md   getting-started/    "Getting started"
+    docs/docs/chart1.md           chart1/             "Chart 1"
+    docs/docs/nmea0183.md          nmea0183/           "Connecting your instruments"
+    docs/docs/weather.md           weather/            "Weather on your chart"
+    docs/docs/widget.md            widget/             Widget
+    docs/docs/cli.md               cli/                "CLI reference"
+    docs/docs/limitations.md       limitations/        "Known limitations"
+    group Developing
+    docs/docs/architecture.md      architecture/       Architecture
+    docs/docs/style-guide.md       style-guide/        "UI style guide"
+    docs/docs/tile-schema.md       tile-schema/        "Tile schema"
+    group Developing/Plugins
+    docs/docs/plugins/overview.md        plugins/plugins-overview/        Overview
+    docs/docs/plugins/getting-started.md plugins/plugins-getting-started/ "Getting started"
+    docs/docs/plugins/manifest.md        plugins/plugins-manifest/        Manifest
+    docs/docs/plugins/capabilities.md    plugins/plugins-capabilities/    Capabilities
+    docs/docs/plugins/sdk.md             plugins/plugins-sdk/             "Go SDK"
+    docs/docs/plugins/protocol.md        plugins/plugins-protocol/        "Wire protocol"
+    docs/docs/plugins/ui.md              plugins/plugins-ui/              "UI plugins"
+    docs/docs/plugins/weather-grid.md    plugins/weather-grid/            weather.grid
+    docs/docs/plugins/packaging.md       plugins/plugins-packaging/       "Packaging and CLI"
+    docs/docs/plugins/examples.md        plugins/plugins-examples/        Examples
+}
