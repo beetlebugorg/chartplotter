@@ -59,3 +59,7 @@ web/sprite.png
 /testdata/*.pdf
 /.claude/
 plugins/*/plugin.wasm
+
+# Flight Manual: the site and the cache of the model of the search by meaning.
+_site/
+.fm-cache/

@@ -64,7 +64,7 @@ from a laptop to a Raspberry Pi on a boat.
   over TCP and it draws your own ship and basic AIS targets on the chart; a
   `simulate` command generates traffic for testing.
 - **Draws the whole symbol set.** It renders the complete S-52 Presentation
-  Library **[ECDIS Chart 1](./chart1.mdx)** reference sheet — every symbol, line
+  Library **[ECDIS Chart 1](./chart1.md)** reference sheet — every symbol, line
   style, area fill, and colour — drawn by the same pipeline that bakes real NOAA
   charts and diffed against the spec's own plots.
 

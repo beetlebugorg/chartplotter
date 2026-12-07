@@ -11,8 +11,7 @@ HOST   ?= 127.0.0.1
 PORT   ?= 8080
 ASSETS ?= web
 
-# docs dev-server overrides (e.g. `make docs DOCS_HOST=0.0.0.0`)
-DOCS_HOST ?= localhost
+# docs dev-server overrides (e.g. `make docs DOCS_PORT=3001`)
 DOCS_PORT ?= 3000
 
 # Provisioning cache dir (region zips + baked .pmtiles + charts-user + cell cache).
@@ -268,8 +267,8 @@ serve-demo: demo ## Preview the static demo bundle locally (range-capable static
 	@echo "  Read-only widget demo — open: http://$(HOST):$(PORT)/"
 	$(BIN) serve --host $(HOST) --port $(PORT) --assets "$(DEMO_OUT)"
 
-docs: ## Run the documentation site dev server (Docusaurus; DOCS_HOST/DOCS_PORT overridable)
-	cd docs && { [ -d node_modules ] || npm install; } && npm start -- --host $(DOCS_HOST) --port $(DOCS_PORT)
+docs: ## Serve the documentation site with Flight Manual, built again on each change (DOCS_PORT overridable)
+	flight-manual serve -port $(DOCS_PORT)
 
 # Render the S-52 PresLib "ECDIS Chart 1" panels (one PNG per reference-plot page)
 # with our implementation, for visual diffing against the spec's reference plots

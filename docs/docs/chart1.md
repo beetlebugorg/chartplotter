@@ -48,7 +48,7 @@ for diffing against the Presentation Library's own plots. A sibling harness,
 
 The live chart on this page is built by `make demo-chart1`, which bakes the same
 cells to a small tile bundle the docs site serves beside the
-[home-page demo](./intro.mdx).
+[home-page demo](./intro.md).
 
 :::note
 ECDIS Chart 1 demonstrates **symbol portrayal coverage**, not navigational fitness.

@@ -7,7 +7,7 @@ sidebar_position: 4
 # Widget mode
 
 **Widget mode** is a static, embeddable, read-only build of `<chart-plotter>` — the
-same viewer you see [on the home page](./intro.mdx). It has **no backend and does no
+same viewer you see [on the home page](./intro.md). It has **no backend and does no
 in-browser baking**: the chart is a handful of prebaked
 [PMTiles](./architecture.md) archives streamed straight from a static host over HTTP
 range requests. It is how you put a chartplotter chart on a web page or ship a
@@ -39,8 +39,8 @@ Point the viewer at a prebaked archive — either a per-band set discovered from
 The `assets` attribute is the key: the widget resolves **everything** relative to it —
 `vendor/maplibre-gl.js`, the S-101 client assets, `glyphs/`, `basemap/`,
 `catalog.json`, and `charts-index.json`. Put the whole bundle in one directory and
-point `assets` at it. (That is exactly how the [home page](./intro.mdx) embeds the
-live chart, via the `<LiveChart/>` React component in `docs/src/components/`.)
+point `assets` at it. (That is exactly how the [home page](./intro.md) embeds the
+live chart, with the script `docs/fm/style/live.js`.)
 
 ## Package it
 
